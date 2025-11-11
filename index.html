@@ -1899,6 +1899,26 @@
             margin-top: 1.25rem;
         }
 
+        .cta-status-message {
+            margin-top: 1.25rem;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.95);
+            text-align: center;
+        }
+
+        .cta-status-message.success {
+            color: #00FFA3;
+        }
+
+        .cta-status-message.error {
+            color: #ff6b6b;
+        }
+
+        .cta-status-message.info {
+            color: rgba(255, 255, 255, 0.85);
+        }
+
         /* Footer */
         footer {
             background: #000;
@@ -2219,7 +2239,7 @@
                 <li><a href="#features">Возможности</a></li>
                 <li><a href="#pricing">Цены</a></li>
             </ul>
-            <a href="#register" class="cta-button">Записаться</a>
+            <a href="https://t.me/productclassesbot?start=register" class="cta-button" target="_blank" rel="noopener noreferrer">Записаться</a>
         </div>
     </nav>
 
@@ -2248,7 +2268,7 @@
                 </p>
 
                 <div class="cta-group">
-                    <a href="#register" class="cta-primary">Записаться на бесплатную консультацию</a>
+                    <a href="https://t.me/productclassesbot?start=register" class="cta-primary" target="_blank" rel="noopener noreferrer">Записаться на бесплатную консультацию</a>
                     <a href="#program" class="cta-secondary">Посмотреть программу курса</a>
                 </div>
 
@@ -2382,7 +2402,7 @@
                             <div class="module-bullet"></div>
                             <div class="module-text">
                                 <strong>UX/UI принципы</strong>
-                                <p>Гештальт, Fitts, Hick, Jakob’s Law, UI-паттерны и создание доступных интерфейсов.</p>
+                                <p>Гештальт, Fitts, Hick, Jakob's Law, UI-паттерны и создание доступных интерфейсов.</p>
                             </div>
                         </div>
                         <div class="module-item">
@@ -2524,7 +2544,7 @@
                 <div class="program-cta-content">
                     <h3>Готовы пройти путь от новичка до Product Designer?</h3>
                     <p>Запишитесь на бесплатную консультацию — разберём ваш опыт и составим индивидуальный план, чтобы выйти на зарплату $60k–$168k в ближайшие месяцы.</p>
-                    <a href="#register" class="cta-primary">Записаться на консультацию</a>
+                    <a href="https://t.me/productclassesbot?start=register" class="cta-primary" target="_blank" rel="noopener noreferrer">Записаться на консультацию</a>
                 </div>
             </div>
         </div>
@@ -2701,7 +2721,7 @@
                         </li>
                     </ul>
 
-                    <a href="#register" class="pricing-cta-button">Начать обучение</a>
+                    <a href="https://t.me/productclassesbot?start=register" class="pricing-cta-button" target="_blank" rel="noopener noreferrer">Начать обучение</a>
                 </div>
 
                 <!-- Professional Plan (Featured) -->
@@ -2747,7 +2767,7 @@
                         </li>
                     </ul>
 
-                    <a href="#register" class="pricing-cta-button">Выбрать Pro</a>
+                    <a href="https://t.me/productclassesbot?start=register" class="pricing-cta-button" target="_blank" rel="noopener noreferrer">Выбрать Pro</a>
                 </div>
 
                 <!-- VIP Plan -->
@@ -2793,7 +2813,7 @@
                         </li>
                     </ul>
 
-                    <a href="#register" class="pricing-cta-button">Выбрать VIP</a>
+                    <a href="https://t.me/productclassesbot?start=register" class="pricing-cta-button" target="_blank" rel="noopener noreferrer">Выбрать VIP</a>
                 </div>
             </div>
 
@@ -2854,7 +2874,7 @@
             </form>
 
             <div class="alternative-actions">
-                <a href="https://t.me/your_product_design_bot" class="alt-link" target="_blank">💬 Написать в Telegram</a>
+                <a href="https://t.me/productclassesbot?start=register" class="alt-link" target="_blank" rel="noopener noreferrer">💬 Написать в Telegram</a>
                 <a href="#program" class="alt-link">📋 Скачать программу</a>
                 <a href="#pricing" class="alt-link">💰 Узнать цены</a>
             </div>
@@ -2899,7 +2919,7 @@
             </div>
 
             <div class="footer-social">
-                <a href="https://t.me/your_product_design_bot" class="social-icon" aria-label="Telegram" target="_blank">📱</a>
+                <a href="https://t.me/productclassesbot?start=register" class="social-icon" aria-label="Telegram" target="_blank" rel="noopener noreferrer">📱</a>
                 <a href="#" class="social-icon" aria-label="Instagram">📷</a>
                 <a href="#" class="social-icon" aria-label="LinkedIn">💼</a>
                 <a href="#" class="social-icon" aria-label="YouTube">▶️</a>
@@ -2922,6 +2942,8 @@
     </footer>
 
     <script>
+        const BOT_LINK = 'https://t.me/productclassesbot?start=register';
+
         // Particles
         const particlesContainer = document.getElementById('particles');
         if (particlesContainer) {
@@ -3017,7 +3039,7 @@
                         <p class="hero-subtitle">${data.subtitle}</p>
 
                         <div class="cta-group">
-                            <a href="#register" class="cta-primary">${data.cta1}</a>
+                            <a href="${BOT_LINK}" class="cta-primary" target="_blank" rel="noopener noreferrer">${data.cta1}</a>
                             <a href="#program" class="cta-secondary">${data.cta2}</a>
                         </div>
 
@@ -3116,36 +3138,66 @@
             const ctaButton = ctaForm.querySelector('.cta-button');
             const ctaInput = ctaForm.querySelector('.cta-input');
 
-            ctaForm.addEventListener('submit', async (e) => {
+            const ensureStatusElement = () => {
+                let statusEl = document.querySelector('.cta-status-message');
+                if (!statusEl) {
+                    statusEl = document.createElement('div');
+                    statusEl.className = 'cta-status-message';
+                    ctaForm.insertAdjacentElement('afterend', statusEl);
+                }
+                return statusEl;
+            };
+
+            const updateStatus = (message, state) => {
+                const el = ensureStatusElement();
+                el.innerHTML = message;
+                el.classList.remove('success', 'error', 'info');
+                if (state) {
+                    el.classList.add(state);
+                }
+            };
+
+            const openBotRegistration = () => {
+                window.open(BOT_LINK, '_blank', 'noopener');
+            };
+
+            ctaForm.addEventListener('submit', (e) => {
                 e.preventDefault();
-                
-                // Add loading state
+
+                const contactValue = ctaInput ? ctaInput.value.trim() : '';
+
+                if (!contactValue || contactValue.length < 3) {
+                    updateStatus('Введите email или Telegram, чтобы мы могли связаться с вами 🙌', 'error');
+                    if (ctaInput) {
+                        ctaInput.focus();
+                    }
+                    return;
+                }
+
+                if (ctaButton.classList.contains('loading')) {
+                    return;
+                }
+
                 ctaButton.classList.add('loading');
-                ctaButton.textContent = 'Отправка';
-                
-                // Simulate API call
-                await new Promise(resolve => setTimeout(resolve, 2000));
-                
-                // Success state
-                ctaButton.classList.remove('loading');
-                ctaButton.textContent = '✓ Заявка отправлена!';
-                ctaButton.style.background = '#00FFA3';
-                
-                // Reset after 3 seconds
+                ctaButton.textContent = 'Открываем Telegram…';
+                updateStatus(`Открываем Telegram… Если окно не появилось, <a href="${BOT_LINK}" target="_blank" rel="noopener noreferrer">нажмите здесь</a>.`, 'info');
+
+                openBotRegistration();
+
                 setTimeout(() => {
+                    ctaButton.classList.remove('loading');
                     ctaButton.textContent = 'Записаться сейчас';
-                    ctaButton.style.background = '#000';
+                    updateStatus(`Если Telegram не открылся, <a href="${BOT_LINK}" target="_blank" rel="noopener noreferrer">перейдите по ссылке</a> и нажмите /register.`, 'success');
                     ctaForm.reset();
-                }, 3000);
+                }, 1800);
             });
 
-            // Input animation on focus
             if (ctaInput) {
                 ctaInput.addEventListener('focus', () => {
                     ctaForm.style.transform = 'scale(1.02)';
                     ctaForm.style.transition = 'transform 0.3s ease';
                 });
-                
+
                 ctaInput.addEventListener('blur', () => {
                     ctaForm.style.transform = 'scale(1)';
                 });
